@@ -31,6 +31,13 @@ h1{font-family:'SpecialElite',monospace;font-size:clamp(22px,4.2vw,42px);margin:
   scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .crow::-webkit-scrollbar{display:none}
 @media(min-width:760px){.crow{flex-wrap:wrap;justify-content:center;overflow:visible}}
+.chip .ls{display:none}
+@media(max-width:600px){
+  .chip .lf{display:none}
+  .chip .ls{display:inline}
+  .chip{padding:6px 9px;font-size:12.5px}
+  .crow{justify-content:center;gap:6px;flex-wrap:wrap;overflow-x:visible;padding-bottom:2px}
+}
 .chip{flex:0 0 auto;border:2px solid var(--kraft);background:var(--paper);color:var(--ink);border-radius:999px;
   padding:7px 14px;font-size:13.5px;cursor:pointer;font-family:Georgia,serif;transition:all .12s;user-select:none;white-space:nowrap}
 .chip.on{color:#fff;border-color:transparent;box-shadow:2px 3px 0 rgba(120,85,40,.3)}
@@ -64,6 +71,21 @@ select,input[type=text]{border:2px solid var(--kraft);background:var(--paper);bo
 .myst{position:absolute;top:6px;right:6px;background:#ffd867;color:#5c4300;font-size:9px;font-family:'SpecialElite',monospace;
   padding:2px 5px;border-radius:4px;transform:rotate(5deg);box-shadow:1px 1px 2px rgba(0,0,0,.2)}
 .empty{text-align:center;padding:40px;color:var(--ink2);font-family:'Caveat',cursive;font-size:26px}
+.howlink{margin-top:8px}
+.howlink span{font-family:'SpecialElite',monospace;font-size:13px;color:#a4441f;border-bottom:2px dashed #c8a06e;cursor:pointer;padding-bottom:1px}
+.supportline{font-family:'Caveat',cursive;font-size:17px;color:var(--ink2);margin-top:6px}
+.supportline b{color:#a4441f}
+#help{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100;background:var(--cream);border-radius:16px;
+  max-width:540px;width:92vw;max-height:82dvh;overflow-y:auto;display:none;box-shadow:0 10px 40px rgba(0,0,0,.45);padding:18px 22px 20px}
+#help.show{display:block}
+#help h2{font-family:'SpecialElite',monospace;font-size:20px;margin:0 0 4px;text-align:center}
+#help .hh-sub{font-family:'Caveat',cursive;font-size:18px;color:#a4441f;text-align:center;margin-bottom:10px}
+.help-step{display:flex;gap:11px;margin:11px 0;align-items:flex-start}
+.help-num{flex:0 0 30px;height:30px;border-radius:99px;background:#b3261e;color:#fff;font-family:'SpecialElite',monospace;text-align:center;line-height:30px;font-size:15px}
+.help-txt{font-size:14.5px;line-height:1.4}
+.help-note{background:var(--paper);border:1.5px dashed var(--kraft);border-radius:9px;padding:8px 12px;font-size:13px;color:var(--ink2);margin-top:10px}
+.help-support{font-family:'Caveat',cursive;font-size:19px;color:#a4441f;text-align:center;margin-top:12px;border-top:2px dashed var(--kraft);padding-top:10px}
+.h-support{font-family:'Caveat',cursive;font-size:18px;color:#a4441f;text-align:center;padding:0 14px 4px;width:100%}
 /* ---------- bottom bar ---------- */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);color:#f7ecd8;
   padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.25)}
@@ -116,6 +138,7 @@ table.h-sum .tt{font-weight:bold;background:#f6eeda}
 .h-actions button{border:0;border-radius:999px;padding:11px 18px;font-size:14px;cursor:pointer;font-family:Georgia,serif;font-weight:bold}
 #printBtn{background:var(--ink);color:#ffd867}
 #copyBtn{background:var(--sel);color:#fff}
+#shareImgBtn{background:#b3261e;color:#fff}
 #clearBtn{background:transparent;color:#7a2f20;border:2px solid #c9a}
 .toast{position:fixed;bottom:120px;left:50%;transform:translateX(-50%);background:var(--ink);color:#ffd867;
   font-family:'SpecialElite',monospace;font-size:13px;padding:9px 18px;border-radius:99px;z-index:200;display:none}
@@ -165,20 +188,22 @@ table.h-sum .tt{font-weight:bold;background:#f6eeda}
       <div class="stat"><b>619</b> LE styles</div>
       <div class="stat">one of everything: <b id="stAll">$0</b><span class="stat-note">(less WDCS framed sets)</span></div>
     </div>
+    <div class="howlink"><span id="helpBtn">❓ how it works</span></div>
+    <div class="supportline">enjoying it? follow <b>@goofytradeshq</b> · share the link · tag your haul!</div>
   </header>
   <div class="controls">
     <div class="crow">
-      <span class="chip all on" data-store="ALL">All stores</span>
-      <span class="chip mog" data-store="MOG">Mickey's of Glendale</span>
-      <span class="chip wdcs" data-store="WDCS">Company Store</span>
-      <span class="chip dssh" data-store="DSSH">Studio Store Hollywood</span>
+      <span class="chip all on" data-store="ALL"><span class="lf">All stores</span><span class="ls">All</span></span>
+      <span class="chip mog" data-store="MOG"><span class="lf">Mickey's of Glendale</span><span class="ls">Glendale</span></span>
+      <span class="chip wdcs" data-store="WDCS"><span class="lf">Company Store</span><span class="ls">Company</span></span>
+      <span class="chip dssh" data-store="DSSH"><span class="lf">Studio Store Hollywood</span><span class="ls">Hollywood</span></span>
     </div>
     <div class="crow">
-      <span class="chip day on" data-day="ALL">All days</span>
-      <span class="chip day" data-day="Friday">Fri 8/14</span>
-      <span class="chip day" data-day="Saturday">Sat 8/15</span>
-      <span class="chip day" data-day="Sunday">Sun 8/16</span>
-      <span class="chip sel" id="selOnly">★ My list</span>
+      <span class="chip day on" data-day="ALL"><span class="lf">All days</span><span class="ls">All</span></span>
+      <span class="chip day" data-day="Friday"><span class="lf">Fri 8/14</span><span class="ls">Fri</span></span>
+      <span class="chip day" data-day="Saturday"><span class="lf">Sat 8/15</span><span class="ls">Sat</span></span>
+      <span class="chip day" data-day="Sunday"><span class="lf">Sun 8/16</span><span class="ls">Sun</span></span>
+      <span class="chip sel" id="selOnly"><span class="lf">★ My list</span><span class="ls">★ List</span></span>
       <span class="chip diso" id="disoOnly">🔥 DISO</span>
     </div>
     <div class="crow">
@@ -219,12 +244,27 @@ table.h-sum .tt{font-weight:bold;background:#f6eeda}
   </div>
   <div class="h-body" id="haulBody"></div>
   <div class="h-actions">
+    <button id="shareImgBtn">📸 Save as image</button>
     <button id="printBtn">🖨 Print ISO list</button>
     <button id="copyBtn">📋 Copy as text</button>
     <button id="clearBtn">clear all</button>
+    <div class="h-support">if this helped, follow @goofytradeshq — share the link &amp; tag your pulls! 💛</div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
+
+<div id="help">
+  <button class="h-close" id="helpClose">✕</button>
+  <h2>HOW IT WORKS</h2>
+  <div class="hh-sub">build your D23 pin ISO list in 60 seconds</div>
+  <div class="help-step"><span class="help-num">1</span><span class="help-txt"><b>Tap a pin once</b> = ✓ on my list. <b>Tap it again</b> = 🔥 DISO — "desperately in search of," for your must-have grails. A third tap removes it.</span></div>
+  <div class="help-step"><span class="help-num">2</span><span class="help-txt"><b>Find anything fast</b> — filter by store, day, or series, or search any character or movie (try "Maleficent" or "Zootopia").</span></div>
+  <div class="help-step"><span class="help-num">3</span><span class="help-txt"><b>💰 Budget</b> — set your number for the weekend. The meter under the bar fills as you pick and turns red if you go over.</span></div>
+  <div class="help-step"><span class="help-num">4</span><span class="help-txt"><b>👜 My Haul</b> — see totals by day + store, then <b>print</b> your 8.5×11 ISO shopping sheet or <b>copy it as text</b> to send.</span></div>
+  <div class="help-step"><span class="help-num">5</span><span class="help-txt"><b>📸 Save as image</b> — turns your haul into a shareable pic. Post it, tag <b>@goofytradeshq</b>, and show everyone what you're hunting!</span></div>
+  <div class="help-note">Works on phones and computers — it's just a link. Your list and budget auto-save in this browser, so you can come back anytime. Prices &amp; edition sizes come from the official catalogs. Not affiliated with Disney.</div>
+  <div class="help-support">if you enjoy using this, please follow <b>@goofytradeshq</b>,<br>share the link &amp; tag your pulls — thanks for the support! 💛</div>
+</div>
 
 <div id="sheet"></div>
 
@@ -414,8 +454,14 @@ function openHaul(){
 }
 function closeHaul(){
   document.getElementById("haul").classList.remove("show");
+  document.getElementById("help").classList.remove("show");
   document.getElementById("ov").classList.remove("show");
 }
+document.getElementById("helpBtn").onclick=()=>{
+  document.getElementById("help").classList.add("show");
+  document.getElementById("ov").classList.add("show");
+};
+document.getElementById("helpClose").onclick=closeHaul;
 document.getElementById("haulBtn").onclick=openHaul;
 document.getElementById("haulClose").onclick=closeHaul;
 document.getElementById("ov").onclick=closeHaul;
@@ -438,7 +484,7 @@ document.getElementById("copyBtn").onclick=async()=>{
     t+=`\n▪ ${r.day} · ${STORE_FULL[r.st]} (${r.n} · ${money(r.tot)})\n`;
     r.sub.forEach(d=>{ t+=`  ${picked.get(d.id)===2?"🔥 DISO!":"□"} ${d.name} — ${d.series} — ${money(d.price)} · ${d.ed}\n`; });
   });
-  t+=`\nmade with the Pin Picker by @goofytradeshq`;
+  t+=`\nmade with the Pin Picker by @goofytradeshq — follow, share the link & tag your pulls! 💛`;
   try{ await navigator.clipboard.writeText(t); toast("copied! paste it anywhere"); }
   catch(e){
     const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta);
@@ -490,11 +536,106 @@ document.getElementById("printBtn").onclick=()=>{
   DAYS.forEach(day=>{ html+=`<td><b>${days[day]?money(days[day]):"—"}</b></td>`; });
   html+=`<td><b>${money(tot)}</b></td></tr></table></div>`;
   html+=`<div class="sh-tot"><span>TOTAL: ${sel.length} PINS</span><span>${money(tot)}${budget>0?` / BUDGET ${money0(budget)}`:""}</span></div>
-  <div class="sh-foot">happy hunting! · pin picker by @goofytradeshq · not affiliated with Disney · prices exclude tax</div>`;
+  <div class="sh-foot">happy hunting! if this helped you, please follow @goofytradeshq — share the link &amp; tag your pulls. thanks for the support! 💛</div>
+  <div class="sh-foot" style="font-size:11px;color:#999">pin picker by @goofytradeshq · not affiliated with Disney · prices exclude tax</div>`;
   sheet.innerHTML=html;
   window.print();
 };
 loadState();
+/* ---------- haul image (story-ready share card) ---------- */
+async function buildHaulImage(){
+  const sel=selection().sort((a,b)=>(picked.get(b.id)||0)-(picked.get(a.id)||0));
+  const tot=sel.reduce((s,d)=>s+d.price,0);
+  const nd=sel.filter(d=>picked.get(d.id)===2).length;
+  const MAX=24;
+  const shown=sel.slice(0, sel.length>MAX ? MAX-1 : MAX);
+  const extra=sel.length-shown.length;
+  const cols=4, cellW=250, cellH=308, gx=40, gap=10;
+  const rows=Math.ceil((shown.length+(extra>0?1:0))/cols);
+  const W=1080, headH=268, footH=150, H=headH+rows*(cellH+gap)+footH;
+  const cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+  const x=cv.getContext("2d");
+  x.fillStyle="#f7f1e3"; x.fillRect(0,0,W,H);
+  x.fillStyle="#efe4cd"; x.fillRect(0,0,W,headH-38);
+  x.fillStyle="#3a2a19"; x.textAlign="center";
+  x.font="54px SpecialElite, monospace";
+  x.fillText("MY D23 2026 PIN HAUL", W/2, 84);
+  x.font="38px Caveat, cursive"; x.fillStyle="#a4441f";
+  x.fillText("made with the Pin Picker by @goofytradeshq", W/2, 134);
+  x.font="30px SpecialElite, monospace"; x.fillStyle="#3a2a19";
+  let statline=`${sel.length} pins  ·  ${money(tot)}`+(nd?`  ·  ${nd} DISO`:"");
+  if(budget>0){ const left=budget-tot; statline+=`  ·  ${left>=0? money(left)+" under" : money(-left)+" OVER"} budget`; }
+  x.fillText(statline, W/2, 190);
+  // pins
+  const imgs=await Promise.all(shown.map(d=>new Promise(res=>{
+    const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null);
+    im.src="data:image/webp;base64,"+d.img;
+  })));
+  shown.forEach((d,i)=>{
+    const r=Math.floor(i/cols), c=i%cols;
+    const cx=gx+c*(cellW+gap), cy=headH+r*(cellH+gap);
+    x.fillStyle="#fffdf6";
+    x.strokeStyle = picked.get(d.id)===2 ? "#b3261e" : "#e4d5b8";
+    x.lineWidth = picked.get(d.id)===2 ? 5 : 3;
+    x.beginPath(); x.roundRect(cx,cy,cellW,cellH,14); x.fill(); x.stroke();
+    const im=imgs[i];
+    if(im){
+      const maxw=cellW-40, maxh=176;
+      const sc=Math.min(maxw/im.width, maxh/im.height);
+      const iw=im.width*sc, ih=im.height*sc;
+      x.drawImage(im, cx+(cellW-iw)/2, cy+16+(maxh-ih)/2, iw, ih);
+    }
+    if(picked.get(d.id)===2){
+      x.fillStyle="#b3261e";
+      x.beginPath(); x.roundRect(cx+8,cy+8,86,32,6); x.fill();
+      x.fillStyle="#fff"; x.font="20px SpecialElite, monospace";
+      x.fillText("DISO!", cx+51, cy+31);
+    }
+    x.fillStyle="#3a2a19"; x.font="bold 21px Georgia, serif";
+    const nm=d.name.length>21? d.name.slice(0,20)+"…" : d.name;
+    x.fillText(nm, cx+cellW/2, cy+224, cellW-24);
+    x.fillStyle="#6b5335"; x.font="17px Georgia, serif";
+    const sr=d.series.length>26? d.series.slice(0,25)+"…" : d.series;
+    x.fillText(sr, cx+cellW/2, cy+250, cellW-24);
+    x.fillStyle="#3a2a19"; x.font="22px SpecialElite, monospace";
+    x.fillText(money(d.price), cx+cellW/2, cy+284);
+  });
+  if(extra>0){
+    const i=shown.length, r=Math.floor(i/cols), c=i%cols;
+    const cx=gx+c*(cellW+gap), cy=headH+r*(cellH+gap);
+    x.fillStyle="#efe4cd"; x.strokeStyle="#c8a06e"; x.lineWidth=3;
+    x.beginPath(); x.roundRect(cx,cy,cellW,cellH,14); x.fill(); x.stroke();
+    x.fillStyle="#6b5335"; x.font="40px SpecialElite, monospace";
+    x.fillText("+"+extra, cx+cellW/2, cy+cellH/2);
+    x.font="24px Caveat, cursive";
+    x.fillText("more pins!", cx+cellW/2, cy+cellH/2+40);
+  }
+  // footer
+  x.fillStyle="#3a2a19"; x.fillRect(0,H-footH+30,W,footH-30);
+  x.fillStyle="#ffd867"; x.font="34px SpecialElite, monospace";
+  x.fillText("@goofytradeshq", W/2, H-72);
+  x.fillStyle="#f7ecd8"; x.font="27px Caveat, cursive";
+  const hosted=location.protocol.startsWith("http");
+  const url=hosted? location.host+location.pathname.replace(/index\.html$/,"") : "";
+  x.fillText(hosted? "build your own → "+url : "build your own with the Pin Picker — link in bio!", W/2, H-30);
+  return cv;
+}
+document.getElementById("shareImgBtn").onclick=async()=>{
+  const sel=selection();
+  if(!sel.length){ toast("list is empty!"); return; }
+  toast("building your haul card…");
+  const cv=await buildHaulImage();
+  cv.toBlob(async blob=>{
+    const file=new File([blob],"my-d23-pin-haul.png",{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file], title:"My D23 Pin Haul"}); return; }catch(e){ if(e.name==="AbortError") return; }
+    }
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob); a.download="my-d23-pin-haul.png"; a.click();
+    toast("image saved — post it & tag @goofytradeshq!");
+  },"image/png");
+};
+window.buildHaulImage=buildHaulImage;
 seriesOptions();
 render();
 </script>
