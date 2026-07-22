@@ -1,3 +1,4 @@
+<!-- © 2026 @goofytradeshq · All rights reserved. This tool, its dataset and design are the work of @goofytradeshq. Please do not copy, rehost or rebrand. Not affiliated with The Walt Disney Company. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,7 +58,10 @@ select,input[type=text]{border:2px solid var(--kraft);background:var(--paper);bo
 .card.picked::after{content:"✓ MY LIST";position:absolute;top:6px;left:-6px;background:var(--sel);color:#fff;
   font-family:'SpecialElite',monospace;font-size:9px;padding:3px 7px;border-radius:4px;transform:rotate(-6deg);box-shadow:1px 2px 3px rgba(0,0,0,.25)}
 .card.diso::after{content:"🔥 DISO!";background:var(--red)}
+.card.got{border-color:var(--gold);background:#fbf6e9}
+.card.got::after{content:"✓ GOT IT!";background:var(--gold)}
 .chip.on.diso{background:var(--red)}
+.chip.on.have{background:var(--gold)}
 .r-diso{font-family:'SpecialElite',monospace;font-size:9px;background:var(--red);color:#fff;border-radius:4px;padding:1px 5px;margin-right:4px}
 .imgbox{height:110px;display:flex;align-items:center;justify-content:center;margin-bottom:7px}
 .imgbox img{max-width:100%;max-height:110px;filter:drop-shadow(2px 3px 2px rgba(60,40,10,.28))}
@@ -138,6 +142,10 @@ table.h-sum .tt{font-weight:bold;background:#f6eeda}
 .r-inputs{flex:1 0 100%;display:flex;gap:10px;margin-top:5px;flex-wrap:wrap}
 .r-inputs label{font-size:10.5px;color:var(--ink2);font-family:'SpecialElite',monospace;display:flex;align-items:center;gap:4px}
 input.mini{width:86px;padding:4px 8px;font-size:14px;border:1.5px solid var(--kraft);border-radius:7px;background:#fff}
+input.mini.qy{width:56px}
+.gotlab{background:#fbf3dd;border:1.5px solid var(--gold);border-radius:7px;padding:4px 8px}
+.gotlab input{accent-color:var(--gold);width:16px;height:16px;vertical-align:middle}
+.h-row.rowgot{background:#fbf6e9;border-color:var(--gold)}
 .h-actions{padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap;border-top:2px dashed var(--kraft)}
 .h-actions button{border:0;border-radius:999px;padding:11px 18px;font-size:14px;cursor:pointer;font-family:Georgia,serif;font-weight:bold}
 #printBtn{background:var(--ink);color:#ffd867}
@@ -168,7 +176,9 @@ input.mini{width:86px;padding:4px 8px;font-size:14px;border:1.5px solid var(--kr
   .sh-sr{font-size:7.6px;color:#777;line-height:1.1}
   .sh-pr{font-family:'SpecialElite',monospace;font-size:9.5px;margin-top:1px}
   .sh-pr2{font-family:'SpecialElite',monospace;font-size:8px;color:#8a6d3b;margin-top:2px;border-top:1px dashed #d8c49a;padding-top:2px}
-  .sh-box{position:absolute;top:4px;left:4px;width:12px;height:12px;border:1.6px solid #444;border-radius:2px}
+  .sh-box{position:absolute;top:4px;left:4px;width:12px;height:12px;border:1.6px solid #444;border-radius:2px;font-size:9px;line-height:11px;text-align:center;color:#fff}
+  .sh-box.done{background:#1d7a4f;border-color:#1d7a4f}
+  .sh-card.gotc{border-color:#b98a2f;background:#fdfaf0}
   .sh-card.diso{border:2.5px solid #b3261e;background:#fff7f6}
   .sh-diso{position:absolute;top:3px;right:3px;font-family:'SpecialElite',monospace;font-size:7.5px;background:#b3261e;color:#fff;border-radius:3px;padding:1px 4px}
   .sh-sum{margin-top:10px;page-break-inside:avoid}
@@ -194,7 +204,8 @@ input.mini{width:86px;padding:4px 8px;font-size:14px;border:1.5px solid var(--kr
       <div class="stat">one of everything: <b id="stAll">$0</b><span class="stat-note">(less WDCS framed sets)</span></div>
     </div>
     <div class="howlink"><span id="helpBtn">❓ how it works</span></div>
-    <div class="supportline">enjoying it? follow <b>@goofytradeshq</b> · share the link · tag your haul!</div>
+    <div class="supportline">enjoying it? follow <b>@goofytradeshq</b> · share the link · tag your pulls!</div>
+    <div class="credit" style="font-size:10.5px;margin-top:2px">© 2026 @goofytradeshq · all rights reserved · not affiliated with Disney</div>
   </header>
   <div class="controls">
     <div class="crow">
@@ -210,6 +221,7 @@ input.mini{width:86px;padding:4px 8px;font-size:14px;border:1.5px solid var(--kr
       <span class="chip day" data-day="Sunday"><span class="lf">Sun 8/16</span><span class="ls">Sun</span></span>
       <span class="chip sel" id="selOnly"><span class="lf">★ My list</span><span class="ls">★ List</span></span>
       <span class="chip diso" id="disoOnly">🔥 DISO</span>
+      <span class="chip have" id="haveOnly">✓ Have</span>
     </div>
     <div class="crow">
       <input type="text" id="search" placeholder="Search pins, characters, movies…">
@@ -266,8 +278,9 @@ input.mini{width:86px;padding:4px 8px;font-size:14px;border:1.5px solid var(--kr
   <div class="help-step"><span class="help-num">2</span><span class="help-txt"><b>Find anything fast</b> — filter by store, day, or series, or search any character or movie (try "Maleficent" or "Zootopia").</span></div>
   <div class="help-step"><span class="help-num">3</span><span class="help-txt"><b>💰 Budget</b> — set your number for the weekend. The meter under the bar fills as you pick and turns red if you go over.</span></div>
   <div class="help-step"><span class="help-num">4</span><span class="help-txt"><b>📋 My List</b> — totals by day + store. Add <b>"my max $"</b> (what you'd really pay — retail is a fantasy for grails!) and log <b>"paid/traded $"</b> when you score one. Then <b>print</b> your ISO sheet or <b>copy as text</b>.</span></div>
-  <div class="help-step"><span class="help-num">5</span><span class="help-txt"><b>📸 Save as image</b> — turns your haul into a shareable pic. Post it, tag <b>@goofytradeshq</b>, and show everyone what you're hunting!</span></div>
-  <div class="help-note">Works on phones and computers — it's just a link. Your list and budget auto-save in this browser, so you can come back anytime. Prices &amp; edition sizes come from the official catalogs. Not affiliated with Disney.</div>
+  <div class="help-step"><span class="help-num">5</span><span class="help-txt"><b>Scored a pin?</b> Tick <b>"got it!"</b> in My List (logging a paid/traded $ ticks it for you). Got pins wear a gold ✓ stamp and the <b>✓ Have</b> filter shows your collection. Mystery boxes have a <b>boxes ×</b> counter — your budget multiplies the flyer's per-box price. Just want ONE style from a box? ISO that style card and set your max to its trade value instead.</span></div>
+  <div class="help-step"><span class="help-num">6</span><span class="help-txt"><b>📸 Save as image</b> — turns your list into a shareable pic. Post it, tag <b>@goofytradeshq</b>, and show everyone what you're hunting!</span></div>
+  <div class="help-note">© 2026 @goofytradeshq · All rights reserved — please don't copy or rehost this tool. Works on phones and computers — it's just a link. Your list and budget auto-save in this browser, so you can come back anytime. Prices &amp; edition sizes come from the official catalogs. Not affiliated with Disney.</div>
   <div class="help-support">if you enjoy using this, please follow <b>@goofytradeshq</b>,<br>share the link &amp; tag your pulls — thanks for the support! 💛</div>
 </div>
 
@@ -278,10 +291,13 @@ const DATA = [{"id":0,"store":"WDCS","series":"The Ultimate Disney Stamp Series"
 const STORE_FULL = {MOG:"Mickey's of Glendale", WDCS:"Walt Disney Company Store", DSSH:"Disney Studio Store Hollywood"};
 const DAYS=["Friday","Saturday","Sunday"], STORES=["MOG","WDCS","DSSH"];
 const picked = new Map(); // id -> 1 (my list) | 2 (DISO)
-const vals = new Map();   // id -> {m: my max $, p: paid/traded $}
+const vals = new Map();   // id -> {m: my max $, p: paid/traded $, g: got it, q: qty (mystery/box only)}
 const planP = d => { const v=vals.get(d.id); return v&&v.m>0? v.m : d.price; };
+const qtyOf = d => { const v=vals.get(d.id); return (d.kind==="mystery"||d.kind==="boxset") && v&&v.q>1 ? v.q : 1; };
+const planCost = d => planP(d)*qtyOf(d);
+const gotIt = d => { const v=vals.get(d.id); return !!(v&&v.g); };
 let budget = 0;
-let fStore="ALL", fDay="ALL", fSeries="ALL", fSort="cat", fSel=false, fDiso=false, q="";
+let fStore="ALL", fDay="ALL", fSeries="ALL", fSort="cat", fSel=false, fDiso=false, fHave=false, q="";
 
 function saveState(){
   try{ localStorage.setItem("d23pp", JSON.stringify({p:[...picked.entries()], v:[...vals.entries()], b:budget})); }catch(e){}
@@ -307,7 +323,7 @@ function seriesOptions(){
 function filtered(){
   let out = DATA.filter(d=>
     (fStore==="ALL"||d.store===fStore) && (fDay==="ALL"||d.day===fDay) &&
-    (fSeries==="ALL"||d.series===fSeries) && (!fSel || picked.has(d.id)) && (!fDiso || picked.get(d.id)===2) &&
+    (fSeries==="ALL"||d.series===fSeries) && (!fSel || picked.has(d.id)) && (!fDiso || picked.get(d.id)===2) && (!fHave || (picked.has(d.id)&&gotIt(d))) &&
     (q==="" || (d.name+" "+d.series+" "+(d.fr||"")+" "+((d.chars||[]).join(" "))).toLowerCase().includes(q))
   );
   if(fSort==="plo") out.sort((a,b)=>a.price-b.price);
@@ -323,7 +339,8 @@ function render(){
   list.forEach(d=>{
     const c=document.createElement("div");
     const lvl=picked.get(d.id)||0;
-    c.className="card"+(lvl===2?" picked diso":(lvl===1?" picked":""));
+    const g=lvl&&gotIt(d);
+    c.className="card"+(g?" picked got":(lvl===2?" picked diso":(lvl===1?" picked":"")));
     c.dataset.id=d.id;
     const myst = d.kind==="mystery" ? '<span class="myst">MYSTERY</span>' : (d.kind==="framed" ? '<span class="myst">LE 3 FRAME</span>' : "");
     const styles = d.styles>1 ? `<div class="le">${d.styles} styles in set</div>` : "";
@@ -347,9 +364,10 @@ function render(){
 function selection(){ return DATA.filter(d=>picked.has(d.id)); }
 function refreshBar(){
   const sel=selection();
-  const tot=sel.reduce((s,d)=>s+planP(d),0);
-  const nd=sel.filter(d=>picked.get(d.id)===2).length;
-  document.getElementById("barCount").textContent = `${sel.length} pin${sel.length===1?"":"s"}`+(nd?` · ${nd} 🔥`:"");
+  const tot=sel.reduce((s,d)=>s+planCost(d),0);
+  const nd=sel.filter(d=>picked.get(d.id)===2 && !gotIt(d)).length;
+  const ng=sel.filter(d=>gotIt(d)).length;
+  document.getElementById("barCount").textContent = `${sel.length} pin${sel.length===1?"":"s"}`+(nd?` · ${nd} 🔥`:"")+(ng?` · ${ng} ✓`:"");
   document.getElementById("barTotal").textContent = money(tot);
   const bw=document.getElementById("budgetWrap");
   if(budget>0){
@@ -388,6 +406,7 @@ document.getElementById("sortSel").onchange=e=>{fSort=e.target.value; render();}
 document.getElementById("search").oninput=e=>{q=e.target.value.trim().toLowerCase(); render();};
 document.getElementById("selOnly").onclick=e=>{fSel=!fSel; e.target.classList.toggle("on",fSel); render();};
 document.getElementById("disoOnly").onclick=e=>{fDiso=!fDiso; e.target.classList.toggle("on",fDiso); render();};
+document.getElementById("haveOnly").onclick=e=>{fHave=!fHave; e.target.classList.toggle("on",fHave); render();};
 document.getElementById("budgetBtn").onclick=()=>{
   const v=prompt("Set your pin budget for the weekend ($). It tracks your \"my max\" prices when set, otherwise retail. Enter 0 to remove.", budget||"");
   if(v===null) return;
@@ -406,15 +425,16 @@ function toast(msg){
 function summaryRows(sel){
   const rows=[];
   DAYS.forEach(day=>STORES.forEach(st=>{
+    const rank=d=> gotIt(d)?3:(picked.get(d.id)===2?0:1);
     const sub=sel.filter(d=>d.day===day&&d.store===st)
-      .sort((a,b)=>(picked.get(b.id)||0)-(picked.get(a.id)||0));
-    if(sub.length) rows.push({day,st,n:sub.length,tot:sub.reduce((s,d)=>s+planP(d),0),sub});
+      .sort((a,b)=>rank(a)-rank(b));
+    if(sub.length) rows.push({day,st,n:sub.length,tot:sub.reduce((s,d)=>s+planCost(d),0),sub});
   }));
   return rows;
 }
 function openHaul(){
   const sel=selection();
-  const tot=sel.reduce((s,d)=>s+planP(d),0);
+  const tot=sel.reduce((s,d)=>s+planCost(d),0);
   const retail=sel.reduce((s,d)=>s+d.price,0);
   const spentArr=sel.filter(d=>{const v=vals.get(d.id);return v&&v.p>0;});
   const spent=spentArr.reduce((s,d)=>s+vals.get(d.id).p,0);
@@ -428,24 +448,26 @@ function openHaul(){
     h+=`<div class="h-stat"><b>${money(tot)}</b>my plan total</div>`;
     if(Math.abs(tot-retail)>0.005) h+=`<div class="h-stat"><b>${money(retail)}</b>retail total</div>`;
     if(spentArr.length) h+=`<div class="h-stat"><b>${money(spent)}</b>spent · ${spentArr.length} got ✓</div>`;
-    const disoN=sel.filter(d=>picked.get(d.id)===2);
+    const disoN=sel.filter(d=>picked.get(d.id)===2 && !gotIt(d));
     if(disoN.length) h+=`<div class="h-stat"><b>${disoN.length} 🔥</b>DISO grails</div>`;
+    const gotN=sel.filter(d=>gotIt(d)).length;
+    if(gotN) h+=`<div class="h-stat"><b>${gotN} ✓ · ${sel.length-gotN} left</b>got · hunting</div>`;
     if(budget>0){
       const left=budget-tot;
       h+=`<div class="h-stat${left<0?' overb':''}"><b>${left>=0?money(left):money(-left)+" OVER"}</b>${left>=0?"budget left":"of "+money0(budget)+" budget"}</div>`;
     }
     const days={};
-    sel.forEach(d=>{days[d.day]=(days[d.day]||0)+planP(d);});
+    sel.forEach(d=>{days[d.day]=(days[d.day]||0)+planCost(d);});
     h+='</div><table class="h-sum"><tr><th>Store</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Total</th></tr>';
     STORES.forEach(st=>{
       const s=sel.filter(d=>d.store===st);
       if(!s.length) return;
       h+=`<tr><td>${STORE_FULL[st]}</td>`;
       DAYS.forEach(day=>{
-        const t=s.filter(d=>d.day===day).reduce((a,d)=>a+planP(d),0);
+        const t=s.filter(d=>d.day===day).reduce((a,d)=>a+planCost(d),0);
         h+=`<td>${t?money(t):"—"}</td>`;
       });
-      h+=`<td class="tt">${money(s.reduce((a,d)=>a+planP(d),0))}</td></tr>`;
+      h+=`<td class="tt">${money(s.reduce((a,d)=>a+planCost(d),0))}</td></tr>`;
     });
     h+='<tr class="tt"><td>Per day</td>';
     DAYS.forEach(day=>{ h+=`<td>${days[day]?money(days[day]):"—"}</td>`; });
@@ -454,13 +476,19 @@ function openHaul(){
       h+=`<div class="h-sec"><span>${r.day.toUpperCase()} · ${STORE_FULL[r.st].toUpperCase()}</span><span>${r.n} · ${money(r.tot)}</span></div>`;
       r.sub.forEach(d=>{
         const v=vals.get(d.id)||{};
-        h+=`<div class="h-row"><img src="data:image/webp;base64,${d.img}">
-          <span class="r-nm">${picked.get(d.id)===2?'<span class="r-diso">DISO</span>':''}${d.name}<span class="r-sr">${d.series} · ${d.ed} · retail ${money(d.price)}</span></span>
-          <span class="r-pr">${money(planP(d))}</span>
+        const qq=qtyOf(d);
+        const badge = gotIt(d) ? '<span class="r-diso" style="background:var(--gold)">GOT ✓</span>' : (picked.get(d.id)===2?'<span class="r-diso">DISO</span>':'');
+        const qtyCtl = (d.kind==="mystery"||d.kind==="boxset") ?
+          `<label>boxes ×<input class="mini qy" type="number" min="1" step="1" inputmode="numeric" data-qty="${d.id}" value="${v.q??1}"></label>` : "";
+        h+=`<div class="h-row${gotIt(d)?" rowgot":""}"><img src="data:image/webp;base64,${d.img}">
+          <span class="r-nm">${badge}${d.name}<span class="r-sr">${d.series} · ${d.ed} · retail ${money(d.price)}${qq>1?` · ×${qq} boxes`:""}</span></span>
+          <span class="r-pr">${money(planCost(d))}</span>
           <button data-rm="${d.id}">✕</button>
           <span class="r-inputs">
             <label>my max $<input class="mini" type="number" min="0" step="1" inputmode="decimal" placeholder="${Math.round(d.price)}" data-max="${d.id}" value="${v.m??""}"></label>
+            ${qtyCtl}
             <label>paid/traded $<input class="mini" type="number" min="0" step="1" inputmode="decimal" placeholder="—" data-paid="${d.id}" value="${v.p??""}"></label>
+            <label class="gotlab"><input type="checkbox" data-got="${d.id}" ${gotIt(d)?"checked":""}> got it!</label>
           </span></div>`;
       });
     });
@@ -491,13 +519,17 @@ document.getElementById("haulBody").addEventListener("click",e=>{
 });
 document.getElementById("haulBody").addEventListener("change",e=>{
   const t=e.target;
-  const id=+(t.dataset.max ?? t.dataset.paid ?? NaN);
+  const id=+(t.dataset.max ?? t.dataset.paid ?? t.dataset.qty ?? t.dataset.got ?? NaN);
   if(isNaN(id)) return;
   const v=vals.get(id)||{};
-  const num=parseFloat(t.value);
-  if(t.dataset.max!==undefined){ if(num>0) v.m=num; else delete v.m; }
-  else { if(num>0) v.p=num; else delete v.p; }
-  if(v.m||v.p) vals.set(id,v); else vals.delete(id);
+  if(t.dataset.got!==undefined){ if(t.checked) v.g=true; else delete v.g; }
+  else if(t.dataset.qty!==undefined){ const n=parseInt(t.value); if(n>1) v.q=n; else delete v.q; }
+  else {
+    const num=parseFloat(t.value);
+    if(t.dataset.max!==undefined){ if(num>0) v.m=num; else delete v.m; }
+    else { if(num>0){ v.p=num; v.g=true; } else delete v.p; }
+  }
+  if(v.m||v.p||v.g||v.q) vals.set(id,v); else vals.delete(id);
   saveState();
   const st=document.getElementById("haulBody").scrollTop;
   refreshBar(); openHaul();
@@ -508,7 +540,7 @@ document.getElementById("clearBtn").onclick=()=>{ if(confirm("Clear your whole l
 document.getElementById("copyBtn").onclick=async()=>{
   const sel=selection();
   if(!sel.length){ toast("list is empty!"); return; }
-  const tot=sel.reduce((s,d)=>s+planP(d),0);
+  const tot=sel.reduce((s,d)=>s+planCost(d),0);
   const retailT=sel.reduce((s,d)=>s+d.price,0);
   const ndc=sel.filter(d=>picked.get(d.id)===2).length;
   let t=`🧷 MY D23 2026 PIN ISO LIST\n${sel.length} pins${ndc?` (${ndc} DISO 🔥)`:""} · plan ${money(tot)} (retail ${money(retailT)})\n`;
@@ -517,9 +549,10 @@ document.getElementById("copyBtn").onclick=async()=>{
     t+=`\n▪ ${r.day} · ${STORE_FULL[r.st]} (${r.n} · ${money(r.tot)})\n`;
     r.sub.forEach(d=>{
       const v=vals.get(d.id)||{};
-      let ln=`  ${picked.get(d.id)===2?"🔥 DISO!":"□"} ${d.name} — ${d.series} — retail ${money(d.price)}`;
+      let ln=`  ${gotIt(d)?"✅ GOT":(picked.get(d.id)===2?"🔥 DISO!":"□")} ${d.name} — ${d.series} — retail ${money(d.price)}`;
+      if(qtyOf(d)>1) ln+=` · ×${qtyOf(d)} boxes`;
       if(v.m) ln+=` · my max ${money(v.m)}`;
-      if(v.p) ln+=` · got it for ${money(v.p)} ✓`;
+      if(v.p) ln+=` · for ${money(v.p)}`;
       t+=ln+` · ${d.ed}\n`;
     });
   });
@@ -535,7 +568,7 @@ document.getElementById("printBtn").onclick=()=>{
   const sel=selection();
   if(!sel.length){ toast("list is empty!"); return; }
   const sheet=document.getElementById("sheet");
-  const tot=sel.reduce((s,d)=>s+planP(d),0);
+  const tot=sel.reduce((s,d)=>s+planCost(d),0);
   const retailT=sel.reduce((s,d)=>s+d.price,0);
   const today=new Date().toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
   let html=`<div class="sh-head">
@@ -550,44 +583,47 @@ document.getElementById("printBtn").onclick=()=>{
   summaryRows(sel).forEach(r=>{
     html+=`<div class="sh-sec"><span>${r.day.toUpperCase()} · ${STORE_FULL[r.st].toUpperCase()}</span><span>${r.n} pin${r.n===1?"":"s"} · ${money(r.tot)}</span></div><div class="sh-grid">`;
     r.sub.forEach(d=>{
-      const isD=picked.get(d.id)===2;
-      html+=`<div class="sh-card${isD?" diso":""}"><span class="sh-box"></span>${isD?'<span class="sh-diso">DISO!</span>':''}
+      const isD=picked.get(d.id)===2 && !gotIt(d);
+      const isG=gotIt(d);
+      html+=`<div class="sh-card${isD?" diso":""}${isG?" gotc":""}"><span class="sh-box${isG?" done":""}">${isG?"✓":""}</span>${isD?'<span class="sh-diso">DISO!</span>':''}${isG?'<span class="sh-diso" style="background:#b98a2f">GOT ✓</span>':''}
         <img src="data:image/webp;base64,${d.img}">
         <div class="sh-nm">${d.name}</div>
         <div class="sh-sr">${d.series}</div>
-        <div class="sh-pr">${money(d.price)} · ${d.ed}</div>
+        <div class="sh-pr">${money(d.price)} · ${d.ed}${qtyOf(d)>1?` · ×${qtyOf(d)} = ${money(planCost(d))}`:""}</div>
         <div class="sh-pr2">max ${(vals.get(d.id)||{}).m?money(vals.get(d.id).m):"$____"} · paid/traded ${(vals.get(d.id)||{}).p?money(vals.get(d.id).p):"$____"}</div></div>`;
     });
     html+=`</div>`;
   });
   const days={};
-  sel.forEach(d=>{days[d.day]=(days[d.day]||0)+planP(d);});
+  sel.forEach(d=>{days[d.day]=(days[d.day]||0)+planCost(d);});
   html+=`<div class="sh-sum"><table><tr><th>Store</th><th>Fri</th><th>Sat</th><th>Sun</th><th>Total</th></tr>`;
   STORES.forEach(st=>{
     const s=sel.filter(d=>d.store===st);
     if(!s.length) return;
     html+=`<tr><td>${STORE_FULL[st]}</td>`;
     DAYS.forEach(day=>{
-      const t2=s.filter(d=>d.day===day).reduce((a,d)=>a+planP(d),0);
+      const t2=s.filter(d=>d.day===day).reduce((a,d)=>a+planCost(d),0);
       html+=`<td>${t2?money(t2):"—"}</td>`;
     });
-    html+=`<td><b>${money(s.reduce((a,d)=>a+planP(d),0))}</b></td></tr>`;
+    html+=`<td><b>${money(s.reduce((a,d)=>a+planCost(d),0))}</b></td></tr>`;
   });
   html+=`<tr><td><b>Per day</b></td>`;
   DAYS.forEach(day=>{ html+=`<td><b>${days[day]?money(days[day]):"—"}</b></td>`; });
   html+=`<td><b>${money(tot)}</b></td></tr></table></div>`;
   html+=`<div class="sh-tot"><span>TOTAL: ${sel.length} PINS · PLAN ${money(tot)} · RETAIL ${money(retailT)}</span><span>${budget>0?`BUDGET ${money0(budget)}`:""}</span></div>
   <div class="sh-foot">happy hunting! if this helped you, please follow @goofytradeshq — share the link &amp; tag your pulls. thanks for the support! 💛</div>
-  <div class="sh-foot" style="font-size:11px;color:#999">pin picker by @goofytradeshq · not affiliated with Disney · prices exclude tax</div>`;
+  <div class="sh-foot" style="font-size:11px;color:#999">© 2026 @goofytradeshq · all rights reserved · not affiliated with Disney · prices exclude tax</div>`;
   sheet.innerHTML=html;
   window.print();
 };
 loadState();
 /* ---------- haul image (story-ready share card) ---------- */
 async function buildHaulImage(){
-  const sel=selection().sort((a,b)=>(picked.get(b.id)||0)-(picked.get(a.id)||0));
-  const tot=sel.reduce((s,d)=>s+planP(d),0);
-  const nd=sel.filter(d=>picked.get(d.id)===2).length;
+  const rank=d=> gotIt(d)?3:(picked.get(d.id)===2?0:1);
+  const sel=selection().sort((a,b)=>rank(a)-rank(b));
+  const tot=sel.reduce((s,d)=>s+planCost(d),0);
+  const nd=sel.filter(d=>picked.get(d.id)===2 && !gotIt(d)).length;
+  const ngot=sel.filter(d=>gotIt(d)).length;
   const MAX=24;
   const shown=sel.slice(0, sel.length>MAX ? MAX-1 : MAX);
   const extra=sel.length-shown.length;
@@ -604,7 +640,7 @@ async function buildHaulImage(){
   x.font="38px Caveat, cursive"; x.fillStyle="#a4441f";
   x.fillText("made with the Pin Picker by @goofytradeshq", W/2, 134);
   x.font="30px SpecialElite, monospace"; x.fillStyle="#3a2a19";
-  let statline=`${sel.length} pins  ·  ${money(tot)}`+(nd?`  ·  ${nd} DISO`:"");
+  let statline=`${sel.length} pins  ·  ${money(tot)}`+(nd?`  ·  ${nd} DISO`:"")+(ngot?`  ·  ${ngot} GOT`:"");
   if(budget>0){ const left=budget-tot; statline+=`  ·  ${left>=0? money(left)+" under" : money(-left)+" OVER"} budget`; }
   x.fillText(statline, W/2, 190);
   // pins
@@ -626,11 +662,22 @@ async function buildHaulImage(){
       const iw=im.width*sc, ih=im.height*sc;
       x.drawImage(im, cx+(cellW-iw)/2, cy+16+(maxh-ih)/2, iw, ih);
     }
-    if(picked.get(d.id)===2){
+    if(gotIt(d)){
+      x.fillStyle="#b98a2f";
+      x.beginPath(); x.roundRect(cx+8,cy+8,96,32,6); x.fill();
+      x.fillStyle="#fff"; x.font="19px SpecialElite, monospace";
+      x.fillText("GOT ✓", cx+56, cy+31);
+    } else if(picked.get(d.id)===2){
       x.fillStyle="#b3261e";
       x.beginPath(); x.roundRect(cx+8,cy+8,86,32,6); x.fill();
       x.fillStyle="#fff"; x.font="20px SpecialElite, monospace";
       x.fillText("DISO!", cx+51, cy+31);
+    }
+    if(qtyOf(d)>1){
+      x.fillStyle="#3a2a19";
+      x.beginPath(); x.roundRect(cx+cellW-64,cy+8,56,30,6); x.fill();
+      x.fillStyle="#ffd867"; x.font="19px SpecialElite, monospace";
+      x.fillText("×"+qtyOf(d), cx+cellW-36, cy+30);
     }
     x.fillStyle="#3a2a19"; x.font="bold 21px Georgia, serif";
     const nm=d.name.length>21? d.name.slice(0,20)+"…" : d.name;
